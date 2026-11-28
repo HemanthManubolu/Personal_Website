@@ -107,6 +107,14 @@ export const Work: React.FC = () => {
                         ))}
                       </div>
 
+                      {/* Supporting technologies (muted single text line) */}
+                      {project.supportingTech && (
+                        <p className="-mt-2 mb-4 font-mono text-[10px] leading-relaxed text-[var(--mute)]">
+                          <span className="uppercase tracking-wider">Also</span>{" "}
+                          {project.supportingTech.join(" · ")}
+                        </p>
+                      )}
+
                       {/* Action Links */}
                       <div className="flex items-center gap-3">
                         {project.liveUrl && (
@@ -130,6 +138,11 @@ export const Work: React.FC = () => {
                           >
                             View on GitHub ↗
                           </a>
+                        )}
+                        {!project.githubUrl && project.sourceNote && (
+                          <span className="font-mono text-[10px] text-[var(--mute)]">
+                            {project.sourceNote}
+                          </span>
                         )}
                       </div>
                     </div>
@@ -265,7 +278,14 @@ export const Work: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3 pt-2">
+                  {project.supportingTech && (
+                    <p className="-mt-2 mb-4 font-mono text-[10px] leading-relaxed text-[var(--mute)]">
+                      <span className="uppercase tracking-wider">Also</span>{" "}
+                      {project.supportingTech.join(" · ")}
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
@@ -285,6 +305,11 @@ export const Work: React.FC = () => {
                       >
                         GitHub ↗
                       </a>
+                    )}
+                    {!project.githubUrl && project.sourceNote && (
+                      <span className="font-mono text-[10px] text-[var(--mute)]">
+                        {project.sourceNote}
+                      </span>
                     )}
                   </div>
                 </div>
@@ -337,51 +362,8 @@ const IllustrativeMiniUI: React.FC<{ projectId: string }> = ({ projectId }) => {
         </div>
       );
 
-    case "quickshow":
-      return (
-        <div className="space-y-2.5">
-          {/* Movie Seat Booking Grid */}
-          <div className="bg-white p-3 rounded-lg border border-[var(--line)] shadow-xs">
-            {/* Screen Arc */}
-            <div className="w-3/4 mx-auto h-1.5 bg-neutral-800 rounded-full mb-3 shadow-inner" />
-            <p className="text-center font-mono text-[8px] text-neutral-400 uppercase tracking-widest mb-2">
-              Cinema Screen
-            </p>
-            {/* Seat Matrix */}
-            <div className="grid grid-cols-7 gap-1 max-w-[200px] mx-auto mb-2">
-              {Array.from({ length: 28 }).map((_, i) => (
-                <span
-                  key={i}
-                  className={`h-3 rounded-xs ${
-                    i === 10 || i === 11 || i === 18
-                      ? "bg-neutral-900"
-                      : i % 4 === 0
-                      ? "bg-neutral-300"
-                      : "bg-neutral-100 border border-neutral-200"
-                  }`}
-                />
-              ))}
-            </div>
-            {/* Legend */}
-            <div className="flex justify-center gap-3 font-mono text-[8px] text-neutral-500 pt-1 border-t border-neutral-100">
-              <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-xs bg-neutral-100 border" /> Avail
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-xs bg-neutral-900" /> Selected
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-xs bg-neutral-300" /> Booked
-              </span>
-            </div>
-          </div>
-          {/* Stripe Checkout Bar */}
-          <div className="bg-white p-2 rounded border border-[var(--line)] flex justify-between items-center font-mono text-[9px]">
-            <span className="text-neutral-500">Stripe Gateway: 20+ APIs</span>
-            <span className="font-semibold text-neutral-900">Lock Safe ✓</span>
-          </div>
-        </div>
-      );
+    case "project360":
+      return <Project360MiniUI />;
 
     case "drivea":
       return (
@@ -419,4 +401,188 @@ const IllustrativeMiniUI: React.FC<{ projectId: string }> = ({ projectId }) => {
     default:
       return null;
   }
+};
+
+/**
+ * Project360: interactive miniature of the role-scoped dashboard.
+ * Counts come from the fictional demonstration dataset that ships with the
+ * application; the Gantt and budget shapes are illustrative only.
+ */
+type P360RoleKey = "GM" | "PM" | "TM";
+
+const P360_ROLES: Record<
+  P360RoleKey,
+  { name: string; scope: string; can: string; rows: number[]; budget: boolean }
+> = {
+  GM: {
+    name: "General Manager",
+    scope: "Every project, department and budget",
+    can: "Allocates resources · decides budget requests",
+    rows: [0, 1, 2, 3],
+    budget: true
+  },
+  PM: {
+    name: "Project Manager",
+    scope: "Own projects and their teams",
+    can: "Plans deliverables · approves progress",
+    rows: [0, 1, 2, 3],
+    budget: true
+  },
+  TM: {
+    name: "Team Member",
+    scope: "Assigned work only",
+    can: "Submits progress · flags blockers",
+    rows: [1],
+    budget: false
+  }
+};
+
+const P360_STATS: { value: string; label: string }[] = [
+  { value: "8", label: "Projects" },
+  { value: "31", label: "Employees" },
+  { value: "29", label: "Deliverables" },
+  { value: "22", label: "Allocations" }
+];
+
+// x, width and approved-progress width of each Gantt row (viewBox units)
+const P360_GANTT: { x: number; w: number; done: number }[] = [
+  { x: 6, w: 70, done: 70 },
+  { x: 82, w: 62, done: 40 },
+  { x: 82, w: 96, done: 34 },
+  { x: 184, w: 50, done: 0 }
+];
+
+const Project360MiniUI: React.FC = () => {
+  const [role, setRole] = useState<P360RoleKey>("GM");
+  const active = P360_ROLES[role];
+
+  return (
+    <div className="space-y-2 font-mono">
+      {/* Dashboard header + role hierarchy */}
+      <div className="bg-white p-3 rounded-lg border border-[var(--line)] shadow-xs">
+        <div className="flex justify-between items-center mb-2">
+          <span className="text-[10px] font-semibold text-[var(--ink)]">
+            Project360 · Dashboard
+          </span>
+          <span className="text-[9px] px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">
+            Demo data · 6 depts
+          </span>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Preview Project360 role"
+          className="grid grid-cols-3 gap-1 p-0.5 rounded-md bg-neutral-100"
+        >
+          {(Object.keys(P360_ROLES) as P360RoleKey[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={role === key}
+              title={P360_ROLES[key].name}
+              onClick={(e) => {
+                e.stopPropagation();
+                setRole(key);
+              }}
+              className={`py-1 rounded text-[9px] font-semibold cursor-pointer transition-colors duration-300 ${
+                role === key
+                  ? "bg-neutral-900 text-white"
+                  : "text-neutral-500 hover:text-neutral-900"
+              }`}
+            >
+              {key}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-2 text-[9px] leading-snug" aria-live="polite">
+          <p className="text-neutral-800">
+            <span className="font-semibold">{active.name}</span>
+            <span className="text-neutral-400"> / {active.scope}</span>
+          </p>
+          <p className="text-neutral-500">{active.can}</p>
+        </div>
+      </div>
+
+      {/* Demonstration dataset counts */}
+      <div className="grid grid-cols-4 gap-1.5">
+        {P360_STATS.map((stat) => (
+          <div
+            key={stat.label}
+            className="py-1.5 px-0.5 bg-white rounded border border-[var(--line)] text-center"
+          >
+            <p className="text-[11px] font-semibold text-neutral-800">{stat.value}</p>
+            <p className="text-[7.5px] tracking-tight text-neutral-400 truncate">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Mini Gantt with dependency links */}
+      <div className="bg-white p-3 rounded-lg border border-[var(--line)] shadow-xs">
+        <div className="flex justify-between items-center mb-1.5 text-[9px]">
+          <span className="font-semibold text-neutral-800">Gantt · Dependencies</span>
+          <span className="flex items-center gap-2 text-[8px] text-neutral-500">
+            <span className="flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" /> Approved
+            </span>
+            <span className="flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-300" /> Planned
+            </span>
+          </span>
+        </div>
+        <svg
+          viewBox="0 0 240 62"
+          className="w-full h-auto"
+          role="img"
+          aria-label="Illustrative Gantt chart of four dependent deliverables"
+        >
+          {/* Dependency connectors */}
+          <g fill="none" stroke="#a3a3a3" strokeWidth="1">
+            <path d="M76 9 H79 V24 H82" />
+            <path d="M76 9 H79 V39 H82" />
+            <path d="M178 39 H181 V54 H184" />
+          </g>
+          {P360_GANTT.map((bar, i) => (
+            <g
+              key={i}
+              style={{
+                opacity: active.rows.includes(i) ? 1 : 0.25,
+                transition: "opacity 0.4s ease"
+              }}
+            >
+              <rect x={bar.x} y={5 + i * 15} width={bar.w} height={8} rx={2} fill="#e5e5e5" />
+              {bar.done > 0 && (
+                <rect x={bar.x} y={5 + i * 15} width={bar.done} height={8} rx={2} fill="#171717" />
+              )}
+            </g>
+          ))}
+          {/* Today marker */}
+          <line x1="122" y1="0" x2="122" y2="62" stroke="#737373" strokeWidth="0.75" strokeDasharray="2 2" />
+        </svg>
+      </div>
+
+      {/* Budget overview (role-gated) */}
+      <div className="bg-white p-2 rounded border border-[var(--line)] text-[9px]">
+        <div className="flex justify-between items-center mb-1">
+          <span className="text-neutral-500">Budget · Spent / Committed</span>
+          <span className="font-semibold text-neutral-800">
+            {active.budget ? "Tracked" : "GM / PM only"}
+          </span>
+        </div>
+        <div
+          className="flex h-1.5 rounded-full overflow-hidden bg-neutral-100 transition-opacity duration-300"
+          style={{ opacity: active.budget ? 1 : 0.3 }}
+        >
+          <span className="w-[46%] bg-neutral-900" />
+          <span className="w-[22%] bg-neutral-400" />
+        </div>
+      </div>
+
+      {/* Architecture line */}
+      <div className="bg-white p-2 rounded border border-[var(--line)] flex justify-between items-center text-[9px]">
+        <span className="text-neutral-500">100+ REST APIs · 22 Tables</span>
+        <span className="font-semibold text-neutral-900">3-Tier RBAC ✓</span>
+      </div>
+    </div>
+  );
 };

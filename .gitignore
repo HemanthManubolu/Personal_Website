@@ -7,3 +7,4 @@ build/
 .env.local
 temp_build/
 tmp/
+.vercel

@@ -1,0 +1,12 @@
+node_modules/
+temp_build/
+tmp/
+dist/
+build/
+coverage/
+.next/
+.git/
+.vercel/
+*.log
+.env
+.env.*

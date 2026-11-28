@@ -337,7 +337,7 @@ export const About: React.FC = () => {
                       </p>
                       <p>
                         <strong className="text-[var(--ink)]">Projects:</strong>{" "}
-                        SocialPilot AI, QuickShow, Drivea.
+                        Project360, Drivea, SocialPilot AI.
                       </p>
                       <p>
                         <strong className="text-[var(--ink)]">Certifications:</strong>{" "}

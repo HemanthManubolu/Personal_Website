@@ -46,8 +46,10 @@ export interface ProjectItem {
   description: string;
   features: string[];
   tech: string[];
+  supportingTech?: string[];
   liveUrl?: string;
   githubUrl?: string;
+  sourceNote?: string;
 }
 
 export interface CertificationItem {
@@ -129,24 +131,24 @@ export const SKILL_GROUPS: {
 
 export const SKILLS: SkillItem[] = [
   // Languages
-  { atomicNumber: 1, symbol: "Py", name: "Python", family: "Languages", isBrand: true, logoKey: "python", projects: ["Edunet", "AI Analytics"], description: "Core language for backend scripting, AI algorithms, data manipulation, and automation." },
+  { atomicNumber: 1, symbol: "Py", name: "Python", family: "Languages", isBrand: true, logoKey: "python", projects: ["Project360", "Edunet", "AI Analytics"], description: "Core language for backend scripting, AI algorithms, data manipulation, and automation." },
   { atomicNumber: 2, symbol: "Cp", name: "C++", family: "Languages", isBrand: true, logoKey: "cplusplus", projects: ["LeetCode", "Core Systems"], description: "High-performance systems programming, object-oriented design, and algorithmic problem solving." },
-  { atomicNumber: 3, symbol: "Js", name: "JavaScript", family: "Languages", isBrand: true, logoKey: "javascript", projects: ["SocialPilot AI", "Drivea", "Edunet"], description: "Modern ES6+ asynchronous web programming across client and server environments." },
-  { atomicNumber: 4, symbol: "Ts", name: "TypeScript", family: "Languages", isBrand: true, logoKey: "typescript", projects: ["QuickShow", "Portfolio"], description: "Strict static typing, interface contracts, and scalable full-stack application development." },
+  { atomicNumber: 3, symbol: "Js", name: "JavaScript", family: "Languages", isBrand: true, logoKey: "javascript", projects: ["Project360", "SocialPilot AI", "Drivea", "Edunet"], description: "Modern ES6+ asynchronous web programming across client and server environments." },
+  { atomicNumber: 4, symbol: "Ts", name: "TypeScript", family: "Languages", isBrand: true, logoKey: "typescript", projects: ["Portfolio"], description: "Strict static typing, interface contracts, and scalable full-stack application development." },
 
   // Frontend
-  { atomicNumber: 5, symbol: "Re", name: "React.js", family: "Frontend", isBrand: true, logoKey: "react", projects: ["SocialPilot AI", "QuickShow", "Drivea", "Edunet"], description: "Component-driven user interfaces, hooks, state management, and real-time client reactivity." },
-  { atomicNumber: 6, symbol: "Nx", name: "Next.js", family: "Frontend", isBrand: true, logoKey: "nextjs", projects: ["QuickShow", "Portfolio"], description: "Production React framework with App Router, SSR, Server Components, and optimized rendering." },
-  { atomicNumber: 7, symbol: "Tw", name: "Tailwind CSS", family: "Frontend", isBrand: true, logoKey: "tailwindcss", projects: ["QuickShow", "Drivea", "Portfolio"], description: "Utility-first responsive design system, custom design tokens, and fluid layout typography." },
-  { atomicNumber: 8, symbol: "Ht", name: "HTML5", family: "Frontend", isBrand: true, logoKey: "html5", projects: ["SocialPilot AI", "QuickShow", "Drivea"], description: "Semantic web architecture, accessible DOM hierarchy, and cross-browser markup." },
-  { atomicNumber: 9, symbol: "Cs", name: "CSS3", family: "Frontend", isBrand: true, logoKey: "css3", projects: ["SocialPilot AI", "QuickShow", "Drivea"], description: "Modern CSS grid, flexbox, hardware-accelerated animations, and responsive viewports." },
+  { atomicNumber: 5, symbol: "Re", name: "React.js", family: "Frontend", isBrand: true, logoKey: "react", projects: ["Project360", "SocialPilot AI", "Drivea", "Edunet"], description: "Component-driven user interfaces, hooks, state management, and real-time client reactivity." },
+  { atomicNumber: 6, symbol: "Nx", name: "Next.js", family: "Frontend", isBrand: true, logoKey: "nextjs", projects: ["Portfolio"], description: "Production React framework with App Router, SSR, Server Components, and optimized rendering." },
+  { atomicNumber: 7, symbol: "Tw", name: "Tailwind CSS", family: "Frontend", isBrand: true, logoKey: "tailwindcss", projects: ["Drivea", "Portfolio"], description: "Utility-first responsive design system, custom design tokens, and fluid layout typography." },
+  { atomicNumber: 8, symbol: "Ht", name: "HTML5", family: "Frontend", isBrand: true, logoKey: "html5", projects: ["Project360", "SocialPilot AI", "Drivea"], description: "Semantic web architecture, accessible DOM hierarchy, and cross-browser markup." },
+  { atomicNumber: 9, symbol: "Cs", name: "CSS3", family: "Frontend", isBrand: true, logoKey: "css3", projects: ["Project360", "SocialPilot AI", "Drivea"], description: "Modern CSS grid, flexbox, hardware-accelerated animations, and responsive viewports." },
 
   // Backend
-  { atomicNumber: 10, symbol: "Fa", name: "FastAPI", family: "Backend", isBrand: true, logoKey: "fastapi", projects: ["AI Services"], description: "Modern asynchronous Python web framework for high-throughput REST APIs and AI endpoints." },
+  { atomicNumber: 10, symbol: "Fa", name: "FastAPI", family: "Backend", isBrand: true, logoKey: "fastapi", projects: ["Project360", "AI Services"], description: "Modern asynchronous Python web framework for high-throughput REST APIs and AI endpoints." },
   { atomicNumber: 11, symbol: "Fl", name: "Flask", family: "Backend", isBrand: true, logoKey: "flask", projects: ["Microservices"], description: "Lightweight WSGI Python framework for modular backend endpoints and prototyping." },
-  { atomicNumber: 12, symbol: "Nd", name: "Node.js", family: "Backend", isBrand: true, logoKey: "nodejs", projects: ["SocialPilot AI", "QuickShow", "Drivea"], description: "Event-driven asynchronous JavaScript runtime powering distributed backend services." },
-  { atomicNumber: 13, symbol: "Ex", name: "Express.js", family: "Backend", isBrand: true, logoKey: "express", projects: ["SocialPilot AI", "QuickShow", "Drivea"], description: "Minimalist server framework for RESTful routing, middleware pipelines, and error handling." },
-  { atomicNumber: 14, symbol: "Ra", name: "REST APIs", family: "Backend", isBrand: false, logoKey: "api", projects: ["SocialPilot AI", "QuickShow", "Drivea", "Edunet"], description: "Standardized HTTP API design with status codes, payload contracts, and sub-500ms latency." },
+  { atomicNumber: 12, symbol: "Nd", name: "Node.js", family: "Backend", isBrand: true, logoKey: "nodejs", projects: ["SocialPilot AI", "Drivea"], description: "Event-driven asynchronous JavaScript runtime powering distributed backend services." },
+  { atomicNumber: 13, symbol: "Ex", name: "Express.js", family: "Backend", isBrand: true, logoKey: "express", projects: ["SocialPilot AI", "Drivea"], description: "Minimalist server framework for RESTful routing, middleware pipelines, and error handling." },
+  { atomicNumber: 14, symbol: "Ra", name: "REST APIs", family: "Backend", isBrand: false, logoKey: "api", projects: ["Project360", "SocialPilot AI", "Drivea", "Edunet"], description: "Standardized HTTP API design with status codes, payload contracts, and sub-500ms latency." },
 
   // Cloud & DevOps
   { atomicNumber: 15, symbol: "Ec", name: "AWS EC2", family: "Cloud & DevOps", isBrand: true, logoKey: "aws", projects: ["Cloud Deployments"], description: "Elastic compute cloud instances for hosting backend web services and background workers." },
@@ -157,12 +159,12 @@ export const SKILLS: SkillItem[] = [
   { atomicNumber: 20, symbol: "Vp", name: "AWS VPC", family: "Cloud & DevOps", isBrand: true, logoKey: "aws", projects: ["Cloud Network"], description: "Isolated virtual private cloud networking with subnet segregation and secure gateways." },
   { atomicNumber: 21, symbol: "Gt", name: "Git", family: "Cloud & DevOps", isBrand: true, logoKey: "git", projects: ["All Projects"], description: "Distributed version control system for atomic commits, branching, and team collaboration." },
   { atomicNumber: 22, symbol: "Gh", name: "GitHub", family: "Cloud & DevOps", isBrand: true, logoKey: "github", projects: ["All Projects"], description: "Remote repository hosting, code reviews, issue tracking, and automated CI/CD workflows." },
-  { atomicNumber: 23, symbol: "Vc", name: "Vercel", family: "Cloud & DevOps", isBrand: true, logoKey: "vercel", projects: ["QuickShow", "Edunet", "Portfolio"], description: "Global edge deployment platform providing automated builds and preview environments." },
+  { atomicNumber: 23, symbol: "Vc", name: "Vercel", family: "Cloud & DevOps", isBrand: true, logoKey: "vercel", projects: ["Project360", "Edunet", "Portfolio"], description: "Global edge deployment platform providing automated builds and preview environments." },
 
   // Databases
-  { atomicNumber: 24, symbol: "Mg", name: "MongoDB", family: "Databases", isBrand: true, logoKey: "mongodb", projects: ["SocialPilot AI", "QuickShow", "Edunet"], description: "NoSQL document database with indexing, aggregation pipelines, and flexible document models." },
-  { atomicNumber: 25, symbol: "Sq", name: "SQL", family: "Databases", isBrand: false, logoKey: "sql", projects: ["Drivea", "Database Labs"], description: "Structured query language for relational data integrity, joins, transactions, and indexing." },
-  { atomicNumber: 26, symbol: "Pg", name: "PostgreSQL", family: "Databases", isBrand: true, logoKey: "postgresql", projects: ["Drivea"], description: "Robust ACID-compliant relational database engine supporting complex schema relationships." },
+  { atomicNumber: 24, symbol: "Mg", name: "MongoDB", family: "Databases", isBrand: true, logoKey: "mongodb", projects: ["SocialPilot AI", "Edunet"], description: "NoSQL document database with indexing, aggregation pipelines, and flexible document models." },
+  { atomicNumber: 25, symbol: "Sq", name: "SQL", family: "Databases", isBrand: false, logoKey: "sql", projects: ["Project360", "Drivea", "Database Labs"], description: "Structured query language for relational data integrity, joins, transactions, and indexing." },
+  { atomicNumber: 26, symbol: "Pg", name: "PostgreSQL", family: "Databases", isBrand: true, logoKey: "postgresql", projects: ["Project360", "Drivea"], description: "Robust ACID-compliant relational database engine supporting complex schema relationships." },
   { atomicNumber: 27, symbol: "My", name: "MySQL", family: "Databases", isBrand: true, logoKey: "mysql", projects: ["Relational Systems"], description: "High-performance relational database management system with transaction isolation." },
 
   // AI & ML
@@ -176,54 +178,37 @@ export const SKILLS: SkillItem[] = [
   { atomicNumber: 35, symbol: "Aa", name: "Agentic AI", family: "AI & ML", isBrand: false, logoKey: "agentic", projects: ["Oracle Certification"], description: "Autonomous multi-step reasoning agents that execute tools and evaluate execution goals." },
 
   // Concepts
-  { atomicNumber: 36, symbol: "Jw", name: "JWT Auth", family: "Concepts", isBrand: false, logoKey: "jwt", projects: ["SocialPilot AI", "QuickShow", "Drivea", "Edunet"], description: "JSON Web Token stateless authentication with secure HTTP-only cookies and protected routes." },
-  { atomicNumber: 37, symbol: "Op", name: "OOP", family: "Concepts", isBrand: false, logoKey: "oop", projects: ["QuickShow", "Drivea"], description: "Object-Oriented Programming paradigms: encapsulation, inheritance, polymorphism, and modularity." },
-  { atomicNumber: 38, symbol: "Db", name: "DBMS", family: "Concepts", isBrand: false, logoKey: "dbms", projects: ["Drivea", "QuickShow"], description: "Database Management Systems: ACID transactions, indexing, normalization, and concurrency." },
+  { atomicNumber: 36, symbol: "Jw", name: "JWT Auth", family: "Concepts", isBrand: false, logoKey: "jwt", projects: ["Project360", "SocialPilot AI", "Drivea", "Edunet"], description: "JSON Web Token stateless authentication with secure HTTP-only cookies and protected routes." },
+  { atomicNumber: 37, symbol: "Op", name: "OOP", family: "Concepts", isBrand: false, logoKey: "oop", projects: ["Project360", "Drivea"], description: "Object-Oriented Programming paradigms: encapsulation, inheritance, polymorphism, and modularity." },
+  { atomicNumber: 38, symbol: "Db", name: "DBMS", family: "Concepts", isBrand: false, logoKey: "dbms", projects: ["Project360", "Drivea"], description: "Database Management Systems: ACID transactions, indexing, normalization, and concurrency." },
   { atomicNumber: 39, symbol: "Os", name: "Operating Systems", family: "Concepts", isBrand: false, logoKey: "os", projects: ["Systems Foundations"], description: "Process scheduling, thread concurrency, memory management, and file system primitives." },
   { atomicNumber: 40, symbol: "Sd", name: "Software Design", family: "Concepts", isBrand: false, logoKey: "design", projects: ["All Projects"], description: "SOLID principles, modular decoupling, DRY patterns, and clean architecture standards." }
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "socialpilot-ai",
+    id: "project360",
     index: "01",
-    title: "SocialPilot AI",
-    kicker: "AI-Powered Automation",
+    title: "Project360",
+    kicker: "Enterprise Software Engineering",
     description:
-      "Full-stack social media automation platform supporting 5+ social platforms with scheduled publishing workflows and AI image generation.",
+      "Full-stack enterprise project management system for project planning, resource allocation, task progress approval, financial management and real-time project insights through three-tier role-based access control.",
     features: [
-      "Multi-platform integration supporting 5+ social networks in one dashboard",
-      "Automated post scheduling and publishing workflows using Node-Cron",
-      "Leonardo AI integration for AI-powered automated image generation",
-      "Cloudinary storage pipeline optimizing 500+ uploaded media assets",
-      "Responsive analytics dashboard for streamlined multi-account control",
-      "Secure RESTful APIs for authentication, media handling, and scheduled jobs"
+      "100+ RESTful APIs on a 22-table PostgreSQL schema with FastAPI & SQLAlchemy",
+      "Three-tier RBAC for General Managers, Project Managers and Team Members",
+      "JWT authentication, Argon2id password hashing and secure refresh tokens",
+      "Resource allocation, progress approval, budget tracking, personnel costing and automated risk analysis",
+      "Interactive dashboards, dependency graphs and Gantt charts with Recharts & React Flow",
+      "Automated backend, frontend and E2E testing with Pytest, Vitest and Playwright"
     ],
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Node-Cron", "Leonardo AI", "Cloudinary"],
-    liveUrl: "https://social-media-automation-project-source-mdoi.onrender.com/",
-    githubUrl: "https://github.com/HemanthManubolu/SocialPilot-AI"
-  },
-  {
-    id: "quickshow",
-    index: "02",
-    title: "QuickShow",
-    kicker: "E-Commerce & Reservation",
-    description:
-      "Full-stack movie ticket booking platform supporting 100+ movie listings, concurrency-safe seat booking, and Stripe payment processing.",
-    features: [
-      "Concurrency-safe real-time seat booking system preventing double-booking",
-      "Engineered 15+ reusable React components for discovery & seat picking",
-      "Stripe Payment Gateway integration for fast and secure checkout",
-      "Developed 20+ RESTful APIs for auth, movie catalog, bookings, and payments",
-      "Robust catalog infrastructure supporting 100+ active movie listings",
-      "Comprehensive admin dashboard equipped with 10+ operational modules"
-    ],
-    tech: ["TypeScript", "Next.js", "React.js", "Node.js", "Express.js", "MongoDB", "Stripe", "JWT"],
-    liveUrl: "https://cinereserveclient.vercel.app/"
+    tech: ["React.js", "Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "JWT", "Recharts", "React Flow"],
+    supportingTech: ["Alembic", "Argon2id", "Pytest", "Vitest", "Playwright", "Vercel", "Render", "Neon PostgreSQL", "Mailjet API"],
+    liveUrl: "https://project360-two.vercel.app/",
+    sourceNote: "Source available on request"
   },
   {
     id: "drivea",
-    index: "03",
+    index: "02",
     title: "Drivea",
     kicker: "Cloud Storage Platform",
     description:
@@ -239,6 +224,25 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["React.js", "Node.js", "Express.js", "PostgreSQL", "AWS S3", "JWT", "REST APIs"],
     liveUrl: "https://drivea-full-stack-file-storage-platform-1.onrender.com/",
     githubUrl: "https://github.com/HemanthManubolu/Drivea-Full-Stack-File-Storage-Platform"
+  },
+  {
+    id: "socialpilot-ai",
+    index: "03",
+    title: "SocialPilot AI",
+    kicker: "AI-Powered Automation",
+    description:
+      "Full-stack social media automation platform supporting 5+ social platforms with scheduled publishing workflows and AI image generation.",
+    features: [
+      "Multi-platform integration supporting 5+ social networks in one dashboard",
+      "Automated post scheduling and publishing workflows using Node-Cron",
+      "Leonardo AI integration for AI-powered automated image generation",
+      "Cloudinary storage pipeline optimizing 500+ uploaded media assets",
+      "Responsive analytics dashboard for streamlined multi-account control",
+      "Secure RESTful APIs for authentication, media handling, and scheduled jobs"
+    ],
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Node-Cron", "Leonardo AI", "Cloudinary"],
+    liveUrl: "https://social-media-automation-project-source-mdoi.onrender.com/",
+    githubUrl: "https://github.com/HemanthManubolu/SocialPilot-AI"
   }
 ];
 
@@ -313,23 +317,22 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     index: "04 / 06",
-    logoKey: "nextjs",
-    brandGlow: "rgba(13, 13, 13, 0.12)",
-    label: "Movie Catalog",
-    caption: "QuickShow Platform",
-    detail: "Concurrency-safe reservation system supporting active listings",
+    logoKey: "fastapi",
+    brandGlow: "rgba(0, 150, 136, 0.18)",
+    label: "RESTful API Architecture",
+    caption: "Project360",
+    detail: "API operations powering projects, allocations, approvals and workflows",
     value: 100,
     suffix: "+"
   },
   {
     index: "05 / 06",
-    logoKey: "stripe",
-    brandGlow: "rgba(99, 91, 255, 0.18)",
-    label: "RESTful Endpoints",
-    caption: "QuickShow Booking",
-    detail: "Production APIs engineered with Stripe payment processing",
-    value: 20,
-    suffix: "+"
+    logoKey: "postgresql",
+    brandGlow: "rgba(65, 105, 225, 0.18)",
+    label: "Relational Database Design",
+    caption: "Project360",
+    detail: "Tables modelling employees, projects, finances and business workflows",
+    value: 22
   },
   {
     index: "06 / 06",
