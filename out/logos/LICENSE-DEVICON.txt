@@ -1,2 +1,0 @@
-Devicon is licensed under the MIT License.
-https://github.com/devicons/devicon/blob/master/LICENSE

@@ -8,3 +8,5 @@ build/
 temp_build/
 tmp/
 .vercel
+
+out/
