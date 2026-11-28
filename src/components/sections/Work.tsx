@@ -57,8 +57,8 @@ export const Work: React.FC = () => {
                 /* --- OPEN PANEL VIEW --- */
                 <div className="w-full h-full grid grid-cols-12 gap-8 items-stretch overflow-hidden">
                   {/* Left Side: Details & Tech Chips (cols 7) */}
-                  <div className="col-span-7 flex flex-col justify-between overflow-y-auto pr-3">
-                    <div>
+                  <div className="col-span-7 flex flex-col justify-between overflow-hidden min-h-0">
+                    <div className="flex-1 min-h-0 overflow-y-auto pr-3">
                       {/* Number & Kicker */}
                       <div className="flex items-center gap-2 mb-2 font-mono text-xs text-[var(--mute)]">
                         <span className="font-semibold text-[var(--ink)]">{project.index}</span>
@@ -93,7 +93,7 @@ export const Work: React.FC = () => {
                     </div>
 
                     {/* Bottom: Tech Chips & Action Buttons */}
-                    <div className="pt-4 border-t border-[var(--line)]">
+                    <div className="shrink-0 pt-4 pr-3 border-t border-[var(--line)]">
                       {/* Tech Chips with Tiny Logos */}
                       <div className="flex flex-wrap gap-1.5 mb-4">
                         {project.tech.map((t) => (
@@ -106,14 +106,6 @@ export const Work: React.FC = () => {
                           </span>
                         ))}
                       </div>
-
-                      {/* Supporting technologies (muted single text line) */}
-                      {project.supportingTech && (
-                        <p className="-mt-2 mb-4 font-mono text-[10px] leading-relaxed text-[var(--mute)]">
-                          <span className="uppercase tracking-wider">Also</span>{" "}
-                          {project.supportingTech.join(" · ")}
-                        </p>
-                      )}
 
                       {/* Action Links */}
                       <div className="flex items-center gap-3">
@@ -277,13 +269,6 @@ export const Work: React.FC = () => {
                       </span>
                     ))}
                   </div>
-
-                  {project.supportingTech && (
-                    <p className="-mt-2 mb-4 font-mono text-[10px] leading-relaxed text-[var(--mute)]">
-                      <span className="uppercase tracking-wider">Also</span>{" "}
-                      {project.supportingTech.join(" · ")}
-                    </p>
-                  )}
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     {project.liveUrl && (

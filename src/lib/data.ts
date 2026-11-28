@@ -46,7 +46,6 @@ export interface ProjectItem {
   description: string;
   features: string[];
   tech: string[];
-  supportingTech?: string[];
   liveUrl?: string;
   githubUrl?: string;
   sourceNote?: string;
@@ -202,7 +201,6 @@ export const PROJECTS: ProjectItem[] = [
       "Automated backend, frontend and E2E testing with Pytest, Vitest and Playwright"
     ],
     tech: ["React.js", "Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "JWT", "Recharts", "React Flow"],
-    supportingTech: ["Alembic", "Argon2id", "Pytest", "Vitest", "Playwright", "Vercel", "Render", "Neon PostgreSQL", "Mailjet API"],
     liveUrl: "https://project360-two.vercel.app/",
     sourceNote: "Source available on request"
   },
