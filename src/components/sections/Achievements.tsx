@@ -3,8 +3,24 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import { ACHIEVEMENTS, AchievementItem } from "@/lib/data";
 import { TechLogo } from "@/ui/TechLogo";
+import { LEETCODE_USERNAME, type LeetCodeStats } from "@/lib/leetcode";
 
-export const Achievements: React.FC = () => {
+export const Achievements: React.FC<{ leetcode?: LeetCodeStats | null }> = ({
+  leetcode = null
+}) => {
+  // Swap in the solved counts fetched at build time, when available
+  const items: AchievementItem[] = leetcode
+    ? ACHIEVEMENTS.map((item) =>
+        item.logoKey === "leetcode"
+          ? {
+              ...item,
+              value: leetcode.total,
+              detail: `${leetcode.easy} Easy · ${leetcode.medium} Medium · ${leetcode.hard} Hard problems solved (${LEETCODE_USERNAME})`
+            }
+          : item
+      )
+    : ACHIEVEMENTS;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -174,7 +190,7 @@ export const Achievements: React.FC = () => {
               width: "max-content"
             }}
           >
-            {ACHIEVEMENTS.map((item, idx) => {
+            {items.map((item, idx) => {
               const isCenter = idx === activeCardIndex;
 
               return (

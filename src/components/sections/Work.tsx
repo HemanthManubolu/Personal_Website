@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { PROJECTS, ProjectItem } from "@/lib/data";
 import { SectionHeading } from "@/ui/SectionHeading";
 import { TechLogo } from "@/ui/TechLogo";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 
 export const Work: React.FC = () => {
   const [activeId, setActiveId] = useState<string>(PROJECTS[0].id);
@@ -45,6 +46,20 @@ export const Work: React.FC = () => {
               key={project.id}
               onClick={() => setActiveId(project.id)}
               onFocus={() => setActiveId(project.id)}
+              onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
+                if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                e.preventDefault();
+                const panels = e.currentTarget.parentElement?.querySelectorAll<HTMLElement>(
+                  ":scope > .accordion-panel"
+                );
+                if (!panels) return;
+                const i = PROJECTS.findIndex((p) => p.id === project.id);
+                const next =
+                  (i + (e.key === "ArrowRight" ? 1 : -1) + PROJECTS.length) % PROJECTS.length;
+                setActiveId(PROJECTS[next].id);
+                panels[next]?.focus();
+              }}
               tabIndex={0}
               role="region"
               aria-expanded={isOpen}
@@ -395,12 +410,21 @@ const P360_GANTT: { x: number; w: number; done: number }[] = [
   { x: 184, w: 50, done: 0 }
 ];
 
+const P360_ROLE_KEYS: P360RoleKey[] = ["GM", "PM", "TM"];
+
 const Project360MiniUI: React.FC = () => {
   const [role, setRole] = useState<P360RoleKey>("GM");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const cycle = useAutoCycle(P360_ROLE_KEYS, setRole, rootRef);
   const active = P360_ROLES[role];
 
   return (
-    <div className="space-y-2 font-mono">
+    <div
+      ref={rootRef}
+      className="space-y-2 font-mono"
+      onMouseEnter={cycle.pause}
+      onMouseLeave={cycle.resume}
+    >
       {/* Dashboard header + role hierarchy */}
       <div className="bg-white p-3 rounded-lg border border-[var(--line)] shadow-xs">
         <div className="flex justify-between items-center mb-2">
@@ -425,6 +449,7 @@ const Project360MiniUI: React.FC = () => {
               title={P360_ROLES[key].name}
               onClick={(e) => {
                 e.stopPropagation();
+                cycle.stop();
                 setRole(key);
               }}
               className={`py-1 rounded text-[9px] font-semibold cursor-pointer transition-colors duration-300 ${
@@ -578,12 +603,21 @@ const FS_STATS: { value: string; label: string }[] = [
   { value: "208", label: "Shelf rules" }
 ];
 
+const FS_AGENT_KEYS: FsAgentKey[] = ["extract", "recipe", "shop", "stock"];
+
 const FoodSaverMiniUI: React.FC = () => {
   const [agent, setAgent] = useState<FsAgentKey>("extract");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const cycle = useAutoCycle(FS_AGENT_KEYS, setAgent, rootRef);
   const active = FS_AGENTS[agent];
 
   return (
-    <div className="space-y-2 font-mono">
+    <div
+      ref={rootRef}
+      className="space-y-2 font-mono"
+      onMouseEnter={cycle.pause}
+      onMouseLeave={cycle.resume}
+    >
       {/* Assistant + agent router */}
       <div className="bg-white p-3 rounded-lg border border-[var(--line)] shadow-xs">
         <div className="flex justify-between items-center mb-2">
@@ -608,6 +642,7 @@ const FoodSaverMiniUI: React.FC = () => {
               title={FS_AGENTS[key].name}
               onClick={(e) => {
                 e.stopPropagation();
+                cycle.stop();
                 setAgent(key);
               }}
               className={`py-1 rounded text-[9px] font-semibold cursor-pointer transition-colors duration-300 ${
@@ -675,3 +710,52 @@ const FoodSaverMiniUI: React.FC = () => {
     </div>
   );
 };
+
+/**
+ * Steps a preview through its tabs while it is on screen, so the previews
+ * demonstrate themselves. Pauses on hover, stops for good once the visitor
+ * picks a tab, and never runs when reduced motion is requested.
+ */
+function useAutoCycle<T extends string>(
+  keys: readonly T[],
+  setActive: React.Dispatch<React.SetStateAction<T>>,
+  rootRef: React.RefObject<HTMLElement | null>,
+  intervalMs = 3200
+) {
+  const reducedMotion = usePrefersReducedMotion();
+  const [visible, setVisible] = useState(false);
+  const paused = useRef(false);
+  const stopped = useRef(false);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting),
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [rootRef]);
+
+  useEffect(() => {
+    if (reducedMotion || !visible) return;
+    const id = window.setInterval(() => {
+      if (stopped.current || paused.current || document.hidden) return;
+      setActive((current) => keys[(keys.indexOf(current) + 1) % keys.length]);
+    }, intervalMs);
+    return () => window.clearInterval(id);
+  }, [reducedMotion, visible, keys, setActive, intervalMs]);
+
+  return {
+    pause: () => {
+      paused.current = true;
+    },
+    resume: () => {
+      paused.current = false;
+    },
+    stop: () => {
+      stopped.current = true;
+    }
+  };
+}

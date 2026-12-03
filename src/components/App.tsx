@@ -10,8 +10,9 @@ import { Certifications } from "@/components/sections/Certifications";
 import { Experience } from "@/components/sections/Experience";
 import { Achievements } from "@/components/sections/Achievements";
 import { Contact } from "@/components/sections/Contact";
+import type { LeetCodeStats } from "@/lib/leetcode";
 
-export const App: React.FC = () => {
+export const App: React.FC<{ leetcode?: LeetCodeStats | null }> = ({ leetcode = null }) => {
   // Global RevealObserver: adds .is-in to .rv and .rv-mask once only
   useEffect(() => {
     const elements = document.querySelectorAll(".rv, .rv-mask");
@@ -73,7 +74,7 @@ export const App: React.FC = () => {
         <Work />
         <Certifications />
         <Experience />
-        <Achievements />
+        <Achievements leetcode={leetcode} />
         <Contact />
       </main>
     </div>

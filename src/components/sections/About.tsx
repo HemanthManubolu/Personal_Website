@@ -410,7 +410,7 @@ export const About: React.FC = () => {
                 <span className="text-[var(--mute)]">Direct Contact</span>
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="text-[var(--ink)] font-medium underline hover:text-[var(--ink-2)]"
+                  className="min-w-0 break-all text-right text-[var(--ink)] font-medium underline hover:text-[var(--ink-2)]"
                 >
                   {PROFILE.email}
                 </a>
