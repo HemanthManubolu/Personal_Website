@@ -48,7 +48,6 @@ export interface ProjectItem {
   tech: string[];
   liveUrl?: string;
   githubUrl?: string;
-  sourceNote?: string;
 }
 
 export interface CertificationItem {
@@ -201,12 +200,29 @@ export const PROJECTS: ProjectItem[] = [
       "Automated backend, frontend and E2E testing with Pytest, Vitest and Playwright"
     ],
     tech: ["React.js", "Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "JWT", "Recharts", "React Flow"],
-    liveUrl: "https://project360-two.vercel.app/",
-    sourceNote: "Source available on request"
+    liveUrl: "https://project360-two.vercel.app/"
+  },
+  {
+    id: "foodsaver-ai",
+    index: "02",
+    title: "FoodSaver AI",
+    kicker: "Agentic AI Platform",
+    description:
+      "Agentic AI-powered household food management platform that reads grocery bills, estimates expiry, tracks consumption and recommends recipes to reduce household food waste.",
+    features: [
+      "Full-stack platform built with React.js, Python, Flask, PostgreSQL and JWT authentication",
+      "4 AI agents and an AI assistant orchestrated with LangGraph and the Groq API",
+      "Agents for grocery extraction, recipe recommendations, shopping lists and inventory management",
+      "Tesseract OCR bill extraction, expiry estimation and consumption tracking across 168 groceries and 208 shelf-life rules",
+      "Household collaboration and scheduled Brevo emails via cron-job.org with duplicate prevention and quota management",
+      "Dockerized, deployed on Render and Neon PostgreSQL, with GitHub Actions CI/CD and automated testing"
+    ],
+    tech: ["React.js", "Python", "Flask", "PostgreSQL", "LangGraph", "Groq API", "Tesseract OCR", "Docker"],
+    liveUrl: "https://foodsaver-ai-oarg.onrender.com/"
   },
   {
     id: "drivea",
-    index: "02",
+    index: "03",
     title: "Drivea",
     kicker: "Cloud Storage Platform",
     description:
@@ -222,25 +238,6 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["React.js", "Node.js", "Express.js", "PostgreSQL", "AWS S3", "JWT", "REST APIs"],
     liveUrl: "https://drivea-full-stack-file-storage-platform-1.onrender.com/",
     githubUrl: "https://github.com/HemanthManubolu/Drivea-Full-Stack-File-Storage-Platform"
-  },
-  {
-    id: "socialpilot-ai",
-    index: "03",
-    title: "SocialPilot AI",
-    kicker: "AI-Powered Automation",
-    description:
-      "Full-stack social media automation platform supporting 5+ social platforms with scheduled publishing workflows and AI image generation.",
-    features: [
-      "Multi-platform integration supporting 5+ social networks in one dashboard",
-      "Automated post scheduling and publishing workflows using Node-Cron",
-      "Leonardo AI integration for AI-powered automated image generation",
-      "Cloudinary storage pipeline optimizing 500+ uploaded media assets",
-      "Responsive analytics dashboard for streamlined multi-account control",
-      "Secure RESTful APIs for authentication, media handling, and scheduled jobs"
-    ],
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Node-Cron", "Leonardo AI", "Cloudinary"],
-    liveUrl: "https://social-media-automation-project-source-mdoi.onrender.com/",
-    githubUrl: "https://github.com/HemanthManubolu/SocialPilot-AI"
   }
 ];
 

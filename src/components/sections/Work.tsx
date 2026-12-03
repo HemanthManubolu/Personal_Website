@@ -131,11 +131,6 @@ export const Work: React.FC = () => {
                             View on GitHub ↗
                           </a>
                         )}
-                        {!project.githubUrl && project.sourceNote && (
-                          <span className="font-mono text-[10px] text-[var(--mute)]">
-                            {project.sourceNote}
-                          </span>
-                        )}
                       </div>
                     </div>
                   </div>
@@ -291,11 +286,6 @@ export const Work: React.FC = () => {
                         GitHub ↗
                       </a>
                     )}
-                    {!project.githubUrl && project.sourceNote && (
-                      <span className="font-mono text-[10px] text-[var(--mute)]">
-                        {project.sourceNote}
-                      </span>
-                    )}
                   </div>
                 </div>
               )}
@@ -312,40 +302,8 @@ export const Work: React.FC = () => {
  */
 const IllustrativeMiniUI: React.FC<{ projectId: string }> = ({ projectId }) => {
   switch (projectId) {
-    case "socialpilot-ai":
-      return (
-        <div className="space-y-2.5">
-          {/* Post Scheduler Interface */}
-          <div className="bg-white p-3 rounded-lg border border-[var(--line)] shadow-xs">
-            <div className="flex justify-between items-center mb-2">
-              <span className="font-mono text-[10px] font-semibold text-[var(--ink)]">
-                AI Post Scheduler
-              </span>
-              <span className="font-mono text-[9px] px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">
-                Node-Cron: Active
-              </span>
-            </div>
-            <div className="h-6 w-full bg-neutral-100 rounded flex items-center px-2 text-[10px] font-mono text-neutral-400">
-              Prompt: &ldquo;Generate weekly tech tips with Leonardo AI...&rdquo;
-            </div>
-          </div>
-          {/* Platform queues */}
-          <div className="grid grid-cols-3 gap-1.5 font-mono text-[9px]">
-            <div className="p-2 bg-white rounded border border-[var(--line)] text-center">
-              <p className="text-neutral-400">Queue 1</p>
-              <p className="font-semibold text-neutral-800">5+ Networks</p>
-            </div>
-            <div className="p-2 bg-white rounded border border-[var(--line)] text-center">
-              <p className="text-neutral-400">Media</p>
-              <p className="font-semibold text-neutral-800">500+ Assets</p>
-            </div>
-            <div className="p-2 bg-white rounded border border-[var(--line)] text-center">
-              <p className="text-neutral-400">Engine</p>
-              <p className="font-semibold text-neutral-800">MERN Stack</p>
-            </div>
-          </div>
-        </div>
-      );
+    case "foodsaver-ai":
+      return <FoodSaverMiniUI />;
 
     case "project360":
       return <Project360MiniUI />;
@@ -567,6 +525,152 @@ const Project360MiniUI: React.FC = () => {
       <div className="bg-white p-2 rounded border border-[var(--line)] flex justify-between items-center text-[9px]">
         <span className="text-neutral-500">100+ REST APIs · 22 Tables</span>
         <span className="font-semibold text-neutral-900">3-Tier RBAC ✓</span>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * FoodSaver AI: interactive miniature of the agent router and kitchen view.
+ * Catalogue counts come from the resume; the grocery rows and agent outputs
+ * are illustrative sample data.
+ */
+type FsAgentKey = "extract" | "recipe" | "shop" | "stock";
+
+const FS_AGENTS: Record<FsAgentKey, { label: string; name: string; input: string; output: string }> = {
+  extract: {
+    label: "Extract",
+    name: "Grocery Extraction Agent",
+    input: "bill_0412.jpg → Tesseract OCR",
+    output: "Tomato 2 kg · Eggs ×20 · Dahi 500 g"
+  },
+  recipe: {
+    label: "Recipe",
+    name: "Recipe Agent",
+    input: "Use-first: palak, dahi",
+    output: "Palak paneer · Dahi rice"
+  },
+  shop: {
+    label: "Shop",
+    name: "Shopping List Agent",
+    input: "Usage + thresholds",
+    output: "Onion 1 kg · Toor dal 500 g"
+  },
+  stock: {
+    label: "Stock",
+    name: "Food Management Agent",
+    input: "\u201cUsed 4 eggs today\u201d",
+    output: "Proposal: Eggs 20 → 16 · confirm"
+  }
+};
+
+// name, days until review, bar width (%)
+const FS_ITEMS: { name: string; days: string; w: number; urgent: boolean }[] = [
+  { name: "Palak", days: "1d", w: 10, urgent: true },
+  { name: "Dahi", days: "3d", w: 28, urgent: true },
+  { name: "Tomato", days: "6d", w: 52, urgent: false },
+  { name: "Basmati rice", days: "90d+", w: 100, urgent: false }
+];
+
+const FS_STATS: { value: string; label: string }[] = [
+  { value: "4", label: "AI Agents" },
+  { value: "168", label: "Groceries" },
+  { value: "208", label: "Shelf rules" }
+];
+
+const FoodSaverMiniUI: React.FC = () => {
+  const [agent, setAgent] = useState<FsAgentKey>("extract");
+  const active = FS_AGENTS[agent];
+
+  return (
+    <div className="space-y-2 font-mono">
+      {/* Assistant + agent router */}
+      <div className="bg-white p-3 rounded-lg border border-[var(--line)] shadow-xs">
+        <div className="flex justify-between items-center mb-2">
+          <span className="text-[10px] font-semibold text-[var(--ink)]">
+            FoodSaver AI · Assistant
+          </span>
+          <span className="text-[9px] px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">
+            LangGraph · Groq
+          </span>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Preview FoodSaver AI agent"
+          className="grid grid-cols-4 gap-1 p-0.5 rounded-md bg-neutral-100"
+        >
+          {(Object.keys(FS_AGENTS) as FsAgentKey[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={agent === key}
+              title={FS_AGENTS[key].name}
+              onClick={(e) => {
+                e.stopPropagation();
+                setAgent(key);
+              }}
+              className={`py-1 rounded text-[9px] font-semibold cursor-pointer transition-colors duration-300 ${
+                agent === key
+                  ? "bg-neutral-900 text-white"
+                  : "text-neutral-500 hover:text-neutral-900"
+              }`}
+            >
+              {FS_AGENTS[key].label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-2 text-[9px] leading-snug" aria-live="polite">
+          <p className="font-semibold text-neutral-800">{active.name}</p>
+          <p className="text-neutral-400 truncate">in: {active.input}</p>
+          <p className="text-neutral-600 truncate">out: {active.output}</p>
+        </div>
+      </div>
+
+      {/* Catalogue counts */}
+      <div className="grid grid-cols-3 gap-1.5">
+        {FS_STATS.map((stat) => (
+          <div
+            key={stat.label}
+            className="py-1.5 px-0.5 bg-white rounded border border-[var(--line)] text-center"
+          >
+            <p className="text-[11px] font-semibold text-neutral-800">{stat.value}</p>
+            <p className="text-[8px] text-neutral-400 truncate">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Review-date queue (sample items) */}
+      <div className="bg-white p-3 rounded-lg border border-[var(--line)] shadow-xs text-[9px]">
+        <div className="flex justify-between items-center mb-1.5">
+          <span className="font-semibold text-neutral-800">Use first · Review dates</span>
+          <span className="text-[8px] text-neutral-400">Sample kitchen</span>
+        </div>
+        <div className="space-y-1.5">
+          {FS_ITEMS.map((item) => (
+            <div key={item.name} className="grid grid-cols-[72px_1fr_30px] items-center gap-2">
+              <span className="text-neutral-700 truncate">{item.name}</span>
+              <span className="h-1.5 rounded-full bg-neutral-100 overflow-hidden">
+                <span
+                  className={`block h-full rounded-full ${item.urgent ? "bg-neutral-900" : "bg-neutral-300"}`}
+                  style={{ width: `${item.w}%` }}
+                />
+              </span>
+              <span
+                className={`text-right ${item.urgent ? "font-semibold text-neutral-900" : "text-neutral-400"}`}
+              >
+                {item.days}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Delivery line */}
+      <div className="bg-white p-2 rounded border border-[var(--line)] flex justify-between items-center text-[9px]">
+        <span className="text-neutral-500">Docker · Brevo emails</span>
+        <span className="font-semibold text-neutral-900">CI/CD ✓</span>
       </div>
     </div>
   );
